@@ -26,8 +26,7 @@ Six frozen ImageNet-pretrained backbones with linear heads reached **0.980–0.9
 - **Models.** We compared ResNet-18, ResNet-50, EfficientNet-B0, ConvNeXt-T, ViT-B/16, Swin-T, DRCT, SDXL Detector, and the CLIP ViT-L/14 image encoder.
 - **Training.** We trained a linear head on each frozen backbone for 30 epochs with Adam (learning rate 1e-3, batch size 32) across seeds 42–46. The epoch and threshold were selected using validation macro F1. The selected threshold was applied to the test set.
 
-<details>
-<summary>Follow-up experiments and figures</summary>
+## Follow-up experiments and figures
 
 ### Random initialization
 
@@ -48,8 +47,6 @@ Gaussian blur reduces fine detail while preserving global layout. At σ = 2, SDX
 <p align="center"><img src="docs/figures/fig10_blur.png" width="560" alt="Detection AUROC by Gaussian blur strength and the difference between detection and animal classification retention"></p>
 
 We generated logit-based occlusion maps for 96 test images using a 32 × 32 window and 16 px stride. Detection responded to regions such as walls and floors as well as the animal. After mapping shuffled patches back to their original locations, overlap among the top-ranked patches fell from 46.8% at 112 px to 24.1% at 32 px and 21.3% at 16 px, approaching the roughly 20% chance level.
-
-</details>
 
 ## Limitations
 
