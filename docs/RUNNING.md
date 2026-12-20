@@ -32,8 +32,8 @@
 - 사전 검사에는 이번 학습의 두 run 폴더가 필요합니다. 개발자 기준 결과는 같은 체크포인트와 최종 실행 커밋으로 학습 완료 후 생성합니다.
 
 ```bash
-git clone https://github.com/life2enjoy/ai-intro-cv1.git
-cd ai-intro-cv1
+git clone https://github.com/life2enjoy/imagenet-ai-image-detection.git
+cd imagenet-ai-image-detection
 git rev-parse HEAD
 git status --porcelain
 ```

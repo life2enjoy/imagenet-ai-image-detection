@@ -130,7 +130,7 @@ JSON config보다 CLI override가 우선입니다. 데이터·출력 경로는 �
 `train`은 기본적으로 seed 42–51의 10회 실험을 실행하고 `outputs/<model_name>/<group_id>/`를 자동 생성합니다.
 각 실행은 그 아래 `seed_<seed>/`에 저장합니다. `--single-seed` 실행은 `outputs/<model_name>/<experiment_id>/`를 사용합니다.
 Group/실험 ID 기본값은 UTC 시간 + 무작위 suffix입니다. 지정한 기존 결과는 덮어쓰지 않습니다.
-현재 VESSL checkout은 `/root/ai_intro_cv1`, 데이터는 `/root/dataset`이므로 `--data-root ../dataset`을 사용합니다.
+데이터가 저장소 옆의 `dataset/` 폴더에 있으면 `--data-root ../dataset`을 사용합니다.
 
 `configs/default.json`의 기본 factory는 `team_backbones.resnet18:create_backbone`입니다.
 **현재 저장소에는 `team_backbones.resnet18`이 포함되어 있습니다.**

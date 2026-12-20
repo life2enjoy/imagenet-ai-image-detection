@@ -76,11 +76,12 @@ python -m ai_detection inspect --manifest raw/manifest.csv
 python -m ai_detection prepare --manifest raw/manifest.csv --output prepared
 ```
 
-For the repository's uploaded dataset, use:
+The repository includes the frozen `prepared/` snapshot. To inspect the raw dataset
+and rebuild it in a separate output directory, use:
 
 ```bash
 python -m ai_detection inspect --manifest dataset/manifest.csv
-python -m ai_detection prepare --manifest dataset/manifest.csv --output prepared
+python -m ai_detection prepare --manifest dataset/manifest.csv --output outputs/prepared_rebuilt
 ```
 
 The same reader is used for original metadata baselines. Prepared manifests

@@ -59,8 +59,8 @@ GitHub 접근 권한이 있는 계정으로 clone하고, **이후 명령은 저�
 이미 clone했다면 해당 저장소의 `main` 브랜치에서 시작합니다.
 
 ```bash
-git clone https://github.com/life2enjoy/ai-intro-cv1.git
-cd ai-intro-cv1
+git clone https://github.com/life2enjoy/imagenet-ai-image-detection.git
+cd imagenet-ai-image-detection
 ```
 
 이미 clone한 작업 폴더에서는 `main` 브랜치에서 `git pull --ff-only`로 업데이트하세요.
