@@ -1,7 +1,6 @@
 """Frozen follow-up protocol. Run ``python -m ai_detection.followup --help``."""
 import argparse
 import csv
-import hashlib
 import io
 import json
 import platform
@@ -18,14 +17,11 @@ from torchvision.transforms.functional import to_tensor, normalize
 from animal_training.reporting import git_metadata, environment_metadata
 from animal_training.trainer import seed_everything
 from .experiment import restore, write_json, verify_run_inputs, validate_protocol, metrics
-from .manifest import inspect, ANIMALS
+from .manifest import ANIMALS, inspect, verify_checksums
+from .manifest import file_sha256 as sha
 from .conditions import task_directory, variant_name
 from .followup_core import (SCORES,TILES,SIGMAS,permutations,conditions,transform,scores,
     sliding_maps,cell_masks,drops,removal,concentration,compare_maps,keyed_seed)
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def bank_generate(manifest, output):
@@ -76,8 +72,7 @@ def inputs(args):
     rows,_=inspect(args.prepared/'manifest.csv')
     protocol=json.loads((args.prepared/'protocol.json').read_text())
     validate_protocol(args.prepared/'manifest.csv',rows,protocol)
-    subprocess.run(['sha256sum','--quiet','-c',str((args.prepared/'SHA256SUMS').resolve())],check=True,
-                   cwd=args.prepared.resolve().parent)
+    verify_checksums(args.prepared / 'SHA256SUMS', args.prepared.resolve().parent)
     configs=[]
     for run,config in ((args.run_a,args.config_a),(args.run_b,args.config_b)):
         verify_run_inputs(run,args.prepared/'manifest.csv')

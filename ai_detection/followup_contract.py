@@ -1,19 +1,11 @@
 """Validate complete experiment bundles before calibration or hand-off."""
 import csv
-import hashlib
 import json
 from pathlib import Path
 import numpy as np
+from .manifest import file_sha256 as digest
 from .manifest import inspect
 from .followup_core import conditions,SIGMAS
-
-
-def digest(path):
-    h=hashlib.sha256()
-    with Path(path).open('rb') as f:
-        for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
-    return h.hexdigest()
-
 
 def required(root,names):
     for name in names:

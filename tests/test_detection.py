@@ -60,6 +60,26 @@ class DetectionTests(unittest.TestCase):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_checksum_manifest_verifies_portably(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from ai_detection.manifest import verify_checksums
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prepared = root / 'prepared'
+            prepared.mkdir()
+            image = prepared / 'test image.png'
+            image.write_bytes(b'original')
+            digest = hashlib.sha256(b'original').hexdigest()
+            checksums = prepared / 'SHA256SUMS'
+            checksums.write_text(f'{digest}  prepared/test image.png\n', encoding='utf-8')
+            verify_checksums(checksums, root)
+            image.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'Checksum mismatch'):
+                verify_checksums(checksums, root)
+
     def test_weight_digest_and_strict_mapping(self):
         import tempfile
         from pathlib import Path

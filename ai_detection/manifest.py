@@ -1,11 +1,35 @@
 """Read canonical and organized-dataset manifests without modifying source files."""
 import csv
 import hashlib
+import re
 from collections import defaultdict
 from pathlib import Path
 
 ANIMALS = ('dog', 'cat', 'deer', 'fox', 'bear', 'rabbit', 'squirrel', 'wolf')
 SOURCES = {'real', 'sd14', 'sdxl', 'flux'}
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_checksums(checksums, root):
+    """Check the experiment's sha256sum-format manifest relative to its root."""
+    checksums, root = Path(checksums), Path(root)
+    lines = checksums.read_text(encoding='utf-8').splitlines()
+    if not lines:
+        raise ValueError(f'Empty checksum manifest: {checksums}')
+    for line_number, line in enumerate(lines, start=1):
+        expected, separator, filename = line[:64], line[64:66], line[66:]
+        if not re.fullmatch(r'[0-9a-fA-F]{64}', expected) or separator not in ('  ', ' *') or not filename:
+            raise ValueError(f'Invalid checksum entry: {checksums}:{line_number}')
+        path = root / filename
+        if file_sha256(path) != expected.lower():
+            raise ValueError(f'Checksum mismatch: {path}')
 
 
 def read_manifest(path):

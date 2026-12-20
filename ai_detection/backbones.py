@@ -1,17 +1,8 @@
 """Detector feature adapters. No missing weights silently fall back to ImageNet."""
-import hashlib
-from pathlib import Path
 import torch
 from torch import nn
 from animal_training.backbone import Backbone, Preprocessing
-
-
-def digest(path):
-    h = hashlib.sha256()
-    with Path(path).open('rb') as f:
-        for block in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(block)
-    return h.hexdigest()
+from .manifest import file_sha256 as digest
 
 
 def load_weights(path, expected_sha256):
